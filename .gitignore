@@ -1,4 +1,11 @@
-BRAND-SPEC.md
-_trabajo/
-.claude/
+# Cache de herramientas
 .impeccable/
+.claude/settings.local.json
+
+# SO
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Node
+node_modules/

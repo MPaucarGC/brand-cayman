@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "visor-marca",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["_trabajo/_tools/preview.js"],
+      "port": 4321
+    }
+  ]
+}
