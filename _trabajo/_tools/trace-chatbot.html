@@ -1,0 +1,110 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Calco · mascota del chatbot</title>
+<!-- Calca _trabajo/Chatbot/_original/mascota-referencia-plana.webp a SVG: cada píxel va al color más cercano de la paleta,
+     se limpia el borde, y cada capa (ese color y todos los que van encima) se contornea y se suaviza en curvas.
+     Las capas se apilan en orden, así no quedan rendijas entre colores. El SVG queda en #out (lo lee _trabajo/_tools/chatbot-svg.js). -->
+<body style="margin:0;font:12px system-ui">
+<img id="prev" width="420"><pre id="info"></pre>
+<textarea id="out" style="width:100%;height:80px"></textarea>
+<script>
+(async () => {
+  // orden de apilado: base -> detalles. El blanco va casi al final (fondo, ojos y dientes), los brillos encima.
+  const PAL = ['#6CA440', '#74AE40', '#97C748', '#FCECA4', '#E5C572', '#C39C4C', '#264A1C', '#2D3817', '#3C3518', '#B45C0C', '#EC8E18', '#FCB41C', '#232B29', '#FCFCFC', '#BDBDB8', '#9BA88A'];
+  const rgb = PAL.map(h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)));
+  const img = new Image(); img.src = '/_trabajo/Chatbot/_original/mascota-referencia-plana.webp'; await img.decode();
+  const W = img.width, H = img.height, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  const cx = cv.getContext('2d'); cx.drawImage(img, 0, 0); const px = cx.getImageData(0, 0, W, H).data;
+
+  // 1. etiqueta = color de paleta más cercano
+  let lab = new Uint8Array(W * H);
+  for (let i = 0, p = 0; i < W * H; i++, p += 4) {
+    let best = 0, bd = 1e9;
+    for (let k = 0; k < rgb.length; k++) { const dr = px[p] - rgb[k][0], dg = px[p + 1] - rgb[k][1], db = px[p + 2] - rgb[k][2], dd = dr * dr + dg * dg + db * db; if (dd < bd) { bd = dd; best = k; } }
+    lab[i] = best;
+  }
+  // 2. filtro de moda 3x3 (dos pasadas) para quitar el borde antialias
+  for (let pass = 0; pass < 2; pass++) {
+    const out = new Uint8Array(lab), cnt = new Uint8Array(PAL.length);
+    for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) {
+      cnt.fill(0);
+      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) cnt[lab[(y + dy) * W + x + dx]]++;
+      let b = lab[y * W + x], bc = cnt[b]; for (let k = 0; k < PAL.length; k++) if (cnt[k] > bc) { bc = cnt[k]; b = k; }
+      out[y * W + x] = b;
+    }
+    lab = out;
+  }
+
+  // 3. contorno de una máscara: aristas de píxel con el adentro a la derecha, encadenadas en lazos
+  const V = W + 1, trace = inside => {
+    const n1 = new Int32Array(V * (H + 1)).fill(-1), n2 = new Int32Array(V * (H + 1)).fill(-1);
+    const add = (a, b) => { if (n1[a] < 0) n1[a] = b; else n2[a] = b; };
+    const In = (x, y) => x >= 0 && y >= 0 && x < W && y < H && inside(y * W + x);
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (In(x, y)) {
+      if (!In(x, y - 1)) add(y * V + x, y * V + x + 1);
+      if (!In(x + 1, y)) add(y * V + x + 1, (y + 1) * V + x + 1);
+      if (!In(x, y + 1)) add((y + 1) * V + x + 1, (y + 1) * V + x);
+      if (!In(x - 1, y)) add((y + 1) * V + x, y * V + x);
+    }
+    const loops = [];
+    for (let s = 0; s < n1.length; s++) while (n1[s] >= 0) {
+      const pts = []; let a = s, prev = -1;
+      do {
+        pts.push([a % V, (a / V) | 0]);
+        let b;
+        if (n2[a] >= 0 && prev >= 0) { // silla: girar a la derecha
+          const ix = a % V - prev % V, iy = ((a / V) | 0) - ((prev / V) | 0), rx = -iy, ry = ix;
+          const c1 = n1[a], d1x = c1 % V - a % V, d1y = ((c1 / V) | 0) - ((a / V) | 0);
+          if (d1x === rx && d1y === ry) { b = n1[a]; n1[a] = n2[a]; n2[a] = -1; } else { b = n2[a]; n2[a] = -1; }
+        } else { b = n1[a]; n1[a] = n2[a]; n2[a] = -1; }
+        prev = a; a = b;
+      } while (a !== s && a >= 0 && pts.length < 2e6);
+      loops.push(pts);
+    }
+    return loops;
+  };
+  // 4. simplificación (Douglas-Peucker) y curvas (Catmull-Rom -> Bézier)
+  const rdp = (pts, eps) => {
+    if (pts.length < 3) return pts;
+    const keep = new Uint8Array(pts.length); keep[0] = keep[pts.length - 1] = 1; const st = [[0, pts.length - 1]];
+    while (st.length) {
+      const [i, j] = st.pop(); const [ax, ay] = pts[i], [bx, by] = pts[j], L = Math.hypot(bx - ax, by - ay) || 1;
+      let md = -1, mi = -1;
+      for (let k = i + 1; k < j; k++) { const d = Math.abs((bx - ax) * (ay - pts[k][1]) - (ax - pts[k][0]) * (by - ay)) / L; if (d > md) { md = d; mi = k; } }
+      if (md > eps) { keep[mi] = 1; st.push([i, mi], [mi, j]); }
+    }
+    return pts.filter((_, k) => keep[k]);
+  };
+  const area = p => { let a = 0; for (let i = 0; i < p.length; i++) { const q = p[(i + 1) % p.length]; a += p[i][0] * q[1] - q[0] * p[i][1]; } return a / 2; };
+  const f = v => Math.round(v * 10) / 10;
+  const toPath = loop => {
+    if (Math.abs(area(loop)) < 60 || Math.abs(area(loop)) / loop.length < .9) return ''; // motas y filos de 1-2 px
+    { const n = loop.length, R = 3, sm = []; for (let i = 0; i < n; i++) { let sx = 0, sy = 0; for (let k = -R; k <= R; k++) { const q = loop[(i + k + n) % n]; sx += q[0]; sy += q[1]; } const o = loop[i], edge = o[0] <= 4 || o[1] <= 4 || o[0] >= W - 4 || o[1] >= H - 4; sm.push(edge ? o : [sx / (2 * R + 1), sy / (2 * R + 1)]); } loop = sm; } // suavizado de la escalera de píxeles
+    // partir el lazo en el punto más lejano para que RDP funcione en cerrado
+    let far = 0, fd = -1; for (let k = 1; k < loop.length; k++) { const d = (loop[k][0] - loop[0][0]) ** 2 + (loop[k][1] - loop[0][1]) ** 2; if (d > fd) { fd = d; far = k; } }
+    const p = [...rdp(loop.slice(0, far + 1), .7), ...rdp([...loop.slice(far), loop[0]], .7).slice(1, -1)];
+    if (p.length < 3) return '';
+    const n = p.length, P = i => p[(i + n) % n], t = 1 / 6;
+    let d = `M${f(p[0][0])},${f(p[0][1])}`;
+    for (let i = 0; i < n; i++) {
+      const p0 = P(i - 1), p1 = P(i), p2 = P(i + 1), p3 = P(i + 2), B = q => q[0] <= 4 || q[1] <= 4 || q[0] >= W - 4 || q[1] >= H - 4;
+      if (B(p1) && B(p2)) { d += `L${f(p2[0])},${f(p2[1])}`; continue; } // borde del lienzo: recto
+      d += `C${f(p1[0] + (p2[0] - p0[0]) * t)},${f(p1[1] + (p2[1] - p0[1]) * t)} ${f(p2[0] - (p3[0] - p1[0]) * t)},${f(p2[1] - (p3[1] - p1[1]) * t)} ${f(p2[0])},${f(p2[1])}`;
+    }
+    return d + 'Z';
+  };
+
+  let body = `<rect width="${W}" height="${H}" fill="${PAL[0]}"/>`; const info = [];
+  for (let k = 1; k < PAL.length; k++) {
+    const loops = trace(i => lab[i] >= k), d = loops.map(toPath).join('');
+    info.push(`${PAL[k]}: ${loops.length} lazos, ${d.length} B`);
+    if (d) body += `<path fill="${PAL[k]}" fill-rule="evenodd" d="${d}"/>`;
+  }
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 ${W} ${H}">${body}</svg>`;
+  document.getElementById('out').textContent = svg;
+  document.getElementById('prev').src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  document.getElementById('info').textContent = info.join('\n') + `\ntotal ${svg.length} B`;
+  document.title = 'listo';
+})();
+</script>
+</body>

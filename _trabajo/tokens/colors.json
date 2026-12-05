@@ -1,0 +1,13 @@
+{
+  "color": {
+    "green": "#3AAA35",
+    "greenDark": "#006633",
+    "bgDark": "#0D2A17",
+    "white": "#FFFFFF",
+    "black": "#000000"
+  },
+  "font": {
+    "family": "Nunito",
+    "weight": { "text": 400, "label": 600, "title": 800 }
+  }
+}
