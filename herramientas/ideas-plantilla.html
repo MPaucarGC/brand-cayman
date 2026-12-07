@@ -1,0 +1,93 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Ideas · App nueva</title>
+<!-- Plantilla para explorar el isotipo de una app nueva. Cópiala (p. ej. ideas-miapp.html), ábrela en el visor
+     (http://localhost:4321/herramientas/ideas-miapp.html) y agrega una card() por idea.
+     Cada idea se ve a 150, 48, 32 y 16 px, en color y en negativo, con el símbolo Cayman y su halo ya resueltos.
+     Reglas del pictograma: BRAND-SPEC.md §4 (trazo 1.9 en 48, piezas rellenas o en línea, cubrir la mayor parte del cuadro). -->
+<style>
+  body { margin: 0; padding: 24px 32px 48px; font: 13px/1.4 system-ui; background: #f4f4f2; color: #1b1b1b; }
+  h2 { font-size: 15px; margin: 22px 0 4px; }
+  p.note { margin: 0 0 12px; color: #555; max-width: 900px; }
+  .row { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 14px; }
+  .card { background: #fff; border: 1px solid #ddd; border-radius: 10px; overflow: hidden; }
+  .card b { display: block; padding: 10px 12px 0; font-size: 13px; }
+  .card small { display: block; padding: 2px 12px 10px; color: #5c5c5c; min-height: 34px; }
+  .pair > div { display: flex; align-items: end; justify-content: center; gap: 12px; padding: 14px 6px; }
+  .pair > div:last-child { background: #0D2A17; }
+  .pair svg:first-child { outline: 1px dashed rgba(128,128,128,.45); }
+  .ref { display: flex; gap: 18px; align-items: end; flex-wrap: wrap; }
+  .ref figure { margin: 0; text-align: center; color: #5c5c5c; font-size: 12px; }
+  .ref img { width: 110px; height: 110px; background: #fff; outline: 1px dashed #bbb; display: block; margin-bottom: 4px; }
+</style>
+<body>
+<h2>Referencia: isotipos actuales</h2>
+<div class="ref">
+  <figure><img src="/marcas/cotizador/svg/cotizador-isotipo-color.svg">Cotizador</figure>
+  <figure><img src="/marcas/crm/svg/crm-isotipo-color.svg">CRM</figure>
+  <figure><img src="/marcas/impulsa/svg/impulsa-isotipo-color.svg">Impulsa+</figure>
+  <figure><img src="/marcas/core/svg/core-isotipo-color.svg">Core</figure>
+  <figure><img src="/marcas/credizs/svg/credizs-isotipo-color.svg">Credizs</figure>
+</div>
+
+<h2>Ronda 1</h2>
+<p class="note">Ejemplos de los patrones que usan las apps actuales. Reemplázalos por las ideas de la app nueva.</p>
+<div class="row" id="r1"></div>
+
+<script>
+(async () => {
+  const src = await (await fetch('/marcas/grupo-cayman/svg/grupo-cayman-isotipo-color.svg')).text();
+  const SYM = [...src.matchAll(/\sd="([^"]+)"/g)].map(m => m[1]);
+  let n = 0;
+  // Arte en un cuadro de 48. Todo se dibuja en negro y se pinta de #006633 (color) o blanco (negativo).
+  //   solid / solidCut: piezas rellenas y lo que se les cala (en negro).   line / lineCut: piezas en línea y lo que se les corta.
+  //   sym: transform del símbolo (usa fit). El halo alrededor del símbolo se corta solo en todas las capas.
+  const mk = ({ line = '', solid = '', sym = '', lineCut = '', solidCut = '' }, v) => {
+    const id = 'm' + (n++), top = v === 'neg' ? '#FFFFFF' : '#006633';
+    const base = `<rect x="-5" y="-5" width="58" height="58" fill="#fff"/><g transform="${sym}">` +
+      SYM.map(d => `<path d="${d}" fill="#000" stroke="#000" stroke-width="2.6" stroke-linejoin="round"/>`).join('') + `</g>`;
+    const m = (k, extra) => `<mask id="${id}${k}" maskUnits="userSpaceOnUse" x="-5" y="-5" width="58" height="58">${base}${extra}</mask>`;
+    return (`<svg viewBox="0 0 48 48"><defs>${m('l', lineCut)}${m('s', solidCut)}</defs>` +
+      `<g mask="url(#${id}l)" fill="none" stroke="TOP" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${line}</g>` +
+      `<g mask="url(#${id}s)" fill="TOP" fill-rule="evenodd">${solid}</g>` +
+      `<g transform="${sym}">` + SYM.map(d => `<path fill="#3AAA35" d="${d}"/>`).join('') + `</g></svg>`).replace(/TOP/g, top);
+  };
+  const card = (t, s, art, el = 'r1') => {
+    const sizes = v => [150, 48, 32, 16].map(px => mk(art, v).replace('<svg', `<svg width="${px}" height="${px}"`)).join('');
+    document.getElementById(el).insertAdjacentHTML('beforeend',
+      `<div class="card"><b>${t}</b><small>${s}</small><div class="pair"><div>${sizes('col')}</div><div>${sizes('neg')}</div></div></div>`);
+  };
+
+  // Ayudas
+  const fit = (cx, cy, k) => `translate(${cx},${cy}) scale(${k}) translate(-24,-24)`;   // símbolo centrado en (cx, cy) al k (1 = 48)
+  const rot = (x, y, a, k = 1) => `translate(${x} ${y}) rotate(${a}) scale(${k})`;
+  const g = (G, inner) => `<g transform="${G}">${inner}</g>`;
+  const sil = (G, d, w = 3) => g(G, `<path d="${d}" fill="#000" stroke="#000" stroke-width="${w}" stroke-linejoin="round"/>`); // silueta para cortar lo de atrás
+  const bar = (d, w = 1.7) => `<path d="${d}" fill="none" stroke="#000" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const CHECK = (x, y, s) => bar(`M${x - 4 * s},${y} l${3 * s},${3 * s} l${5.5 * s},${-6 * s}`, 2.3 * s);
+  const STAR = (x, y, s) => `M${x},${y - s} Q${x},${y} ${x + s},${y} Q${x},${y} ${x},${y + s} Q${x},${y} ${x - s},${y} Q${x},${y} ${x},${y - s} Z`; // destello
+  const RR = (w, h, r) => `M${-w / 2 + r},${-h / 2} H${w / 2 - r} a${r},${r} 0 0 1 ${r},${r} V${h / 2 - r} a${r},${r} 0 0 1 ${-r},${r} H${-w / 2 + r} a${r},${r} 0 0 1 ${-r},${-r} V${-h / 2 + r} a${r},${r} 0 0 1 ${r},${-r} Z`;
+
+  const S = fit(19.5, 21, .82);   // símbolo al 82 %, arriba a la izquierda (como Cotizador y CRM)
+
+  // Patrón 1: pieza rellena con detalles calados + la misma pieza en línea detrás (Cotizador, CRM)
+  const CARD = RR(35, 22, 3), F1 = rot(29.5, 35.5, -10);
+  card('A · Relleno + copia en línea', 'Una tarjeta rellena con chip y renglones calados; otra en línea detrás, cortada por la de adelante.',
+    { solid: g(F1, `<path d="${CARD}"/>`),
+      solidCut: g(F1, `<rect x="3.5" y="-6.5" width="7" height="5.5" rx="1.2" fill="#000"/>` + bar('M-1,4.5 H4 M7,4.5 H12', 1.8)),
+      line: g(rot(31, 27.5, 4, .84), `<path d="${CARD}" stroke-width="2.26"/>`), lineCut: sil(F1, CARD), sym: S });
+
+  // Patrón 2: pieza rellena con un ícono calado + destellos (Credizs)
+  card('B · Relleno + ícono calado + destellos', 'Un escudo relleno con un check calado y dos destellos en la esquina libre.',
+    { solid: '<path d="M34.5,18 L46,22.5 V31 C46,38.5 41,43.5 34.5,46.5 C28,43.5 23,38.5 23,31 V22.5 Z"/>' + `<path d="${STAR(8.5, 41.5, 4)} ${STAR(14.5, 46, 2)}"/>`,
+      solidCut: CHECK(34.5, 31.5, 1.15), sym: S });
+
+  // Patrón 3: objeto colgado de la punta del símbolo (punta ≈ (33, 13.8) con S)
+  const G3 = rot(38.6, 22.5, 16);
+  card('C · Colgado de la punta', 'Un objeto cuelga de la punta del símbolo con un cordón en línea.',
+    { line: '<path d="M33,13.8 C38,9.5 42,13 38.6,18"/>',
+      solid: g(G3, '<circle cx="0" cy="4.5" r="5.8"/><rect x="-2" y="9" width="4" height="15.5" rx="1.2"/><path d="M2,17 h3.5 v2.6 h-3.5 Z M2,21.5 h2.6 v2.4 h-2.6 Z"/>'),
+      solidCut: g(G3, '<circle cx="0" cy="3.4" r="2" fill="#000"/>'), sym: S });
+})();
+</script>
+</body>
