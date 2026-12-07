@@ -7,14 +7,14 @@ Especificación acordada el 2026-12-04. Base: **Grupo Cayman**. Todas las demás
 | Marca | Patrón | Pictograma (isotipo) | Notas |
 |---|---|---|---|
 | Grupo Cayman | GRUPO / CAYMAN | Símbolo Cayman solo | Base |
-| Impulsa+ | IMPULSA+ / CAYMAN | Gráfica de barras + flecha | Se mantiene el "+" (excepción). Barras rellenas (volumen) + tendencia y flecha abierta en línea (fuente en `_trabajo/Impulsa/_original/*-linea.svg`, `_trabajo/_tools/impulsa-src.js`) |
-| Cotizador | COTIZADOR / CAYMAN | Etiqueta colgada de la punta del símbolo | Etiqueta rellena con renglones + 2.ª etiqueta en línea detrás + 2 destellos; símbolo de Grupo al 82 % (fuente `_trabajo/_tools/cotizador-src.js`) |
-| CRM | CRM / CAYMAN | Agenda de contactos + diálogo | Agenda rellena inclinada (anillos y renglones calados, pestañas) + burbuja en línea + 2 destellos; símbolo de Grupo al 82 % (fuente `_trabajo/_tools/crm-src.js`) |
-| Core | CORE / CAYMAN | Globo | Ya era de línea: se llevó al trazo común (fuente en `_trabajo/Core/_original/*-linea.svg`) |
-| Credizs | Wordmark propio "C-Cayman + REDIZS" | La "C" Cayman | Excepción: se conserva su diseño (versión cayman-c). Imagotipo sin cambios (aprobado). Isotipo propio (W5, `_trabajo/_tools/credizs-src.js`): símbolo al 80% con la flecha del imagotipo calzada sobre su arco, apoyado sobre un escudo relleno con candado calado, y destellos. Logotipo (desde `credizs-src.js`): el imagotipo con una "C" dibujada (arco grueso del tamaño de la R) en lugar del símbolo y sin la flecha |
-| B2B Cayman | B2B / CAYMAN | Pirámide de cajas detrás del símbolo (venta mayorista: cadenas y concesionarios) | Variante A1 de `_trabajo/_tools/ideas-b2b.html`: 3 cajas rellenas con cinta y etiqueta caladas, justo detrás del símbolo de Grupo al 100 % (como la idea original, `_trabajo/B2b/_original/isotipo-b2b-original.svg`, pero en una sola tinta). "B2B" dibujada en trazo (2.89, como la M de CRM) sobre el isologo de CRM. Fuente `_trabajo/_tools/b2b-src.js` |
-| MotoTrack Cayman | MOTOTRACK / CAYMAN | Furgón de reparto | Registra las entregas que genera B2B: por chofer, recojo en el mismo almacén o servicio técnico. M1 de `_trabajo/_tools/ideas-mototrack.html`: furgón relleno con caja y ventana caladas, ruedas macizas dentro de arcos recortados (1.4 de aire) y líneas de velocidad en línea; símbolo de Grupo al 82 %. "MOTOTRACK" justificada al ancho de CAYMAN como COTIZADOR (K dibujada en trazo). Fuente `_trabajo/_tools/mototrack-src.js` |
-| Certificados Cayman | CERTIFICADOS / CAYMAN | Carpeta de certificados | Crea y recupera los certificados de montaje y ensamblaje de todas las unidades. C5 de `_trabajo/_tools/ideas-certificados.html`: carpeta rellena con un check calado y una hoja en línea asomando detrás; símbolo de Grupo al 82 %. "CERTIFICADOS" justificada al ancho de CAYMAN (12 letras, separación 5.5; E y F dibujadas en trazo, S de IMPULSA). Fuente `_trabajo/_tools/certificados-src.js` |
+| Impulsa+ | IMPULSA+ / CAYMAN | Gráfica de barras + flecha | Se mantiene el "+" (excepción). Barras rellenas (volumen) + tendencia y flecha abierta en línea |
+| Cotizador | COTIZADOR / CAYMAN | Etiqueta colgada de la punta del símbolo | Etiqueta rellena con renglones + 2.ª etiqueta en línea detrás + 2 destellos; símbolo de Grupo al 82 % |
+| CRM | CRM / CAYMAN | Agenda de contactos + diálogo | Agenda rellena inclinada (anillos y renglones calados, pestañas) + burbuja en línea + 2 destellos; símbolo de Grupo al 82 % |
+| Core | CORE / CAYMAN | Globo | Ya era de línea: se llevó al trazo común |
+| Credizs | Wordmark propio "C-Cayman + REDIZS" | La "C" Cayman | Excepción: se conserva su diseño (versión cayman-c). Imagotipo sin cambios (aprobado). Isotipo propio: símbolo al 80% con la flecha del imagotipo calzada sobre su arco, apoyado sobre un escudo relleno con candado calado, y destellos. Logotipo: el imagotipo con una "C" dibujada (arco grueso del tamaño de la R) en lugar del símbolo y sin la flecha |
+| B2B Cayman | B2B / CAYMAN | Pirámide de cajas detrás del símbolo (venta mayorista: cadenas y concesionarios) | 3 cajas rellenas con cinta y etiqueta caladas, justo detrás del símbolo de Grupo al 100 % (en una sola tinta). "B2B" dibujada en trazo (2.89, como la M de CRM) sobre el isologo de CRM |
+| MotoTrack Cayman | MOTOTRACK / CAYMAN | Furgón de reparto | Registra las entregas que genera B2B: por chofer, recojo en el mismo almacén o servicio técnico. Furgón relleno con caja y ventana caladas, ruedas macizas dentro de arcos recortados (1.4 de aire) y líneas de velocidad en línea; símbolo de Grupo al 82 %. "MOTOTRACK" justificada al ancho de CAYMAN como COTIZADOR (K dibujada en trazo) |
+| Certificados Cayman | CERTIFICADOS / CAYMAN | Carpeta de certificados | Crea y recupera los certificados de montaje y ensamblaje de todas las unidades. Carpeta rellena con un check calado y una hoja en línea asomando detrás; símbolo de Grupo al 82 %. "CERTIFICADOS" justificada al ancho de CAYMAN (12 letras, separación 5.5; E y F dibujadas en trazo, S de IMPULSA) |
 | Chatbot | — (no lleva logo) | — | Solo foto de perfil de WhatsApp con mascota |
 
 ## 2. Colores (iguales para todas las marcas)
@@ -57,29 +57,29 @@ Prohibido: `#00652E` (Cotizador), `#6FB880` y `#A8D5B0` (CRM). Se reemplazan por
 ## 7. Formatos y entregables por marca
 
 ```
-{Marca}/        (Grupo Cayman, Cotizador, Crm, Impulsa, Core, Credizs, B2b, Mototrack, Certificados; Chatbot solo con su SVG y la foto de perfil)
-  svg/      {marca}-{tipo}-{version}.svg   (isotipo, logotipo, imagotipo × 4 versiones)
-  favicon/  favicon.ico, favicon.svg, 16, 32, 180 (apple-touch), 192, 512 .png, site.webmanifest
-  og/       og-{marca}.png  1200×630
+marcas/{slug}/   (grupo-cayman, cotizador, crm, impulsa, core, credizs, b2b, mototrack, certificados; chatbot solo con su SVG y la foto de perfil)
+  svg/      {slug}-{tipo}-{version}.svg   (isotipo, logotipo, imagotipo × 4 versiones)
+  favicon/  favicon.ico, favicon.svg, 16, 32, 48, 180 (apple-touch), 192, 512 .png, site.webmanifest
+  og/       og-{slug}.png  1200×630
 ```
 
+- Los SVG de `marcas/` son la fuente final: no se generan desde otra versión.
 - SVG optimizado: sin metadatos c2pa ni de Inkscape, coordenadas redondeadas, menos de 10 KB cuando sea posible.
 - Sin PDF ni EPS (uso solo web).
 - `favicon.svg` cambia el pictograma a blanco en modo oscuro (`prefers-color-scheme`), porque `#006633` no se ve en pestañas oscuras.
 - Favicon 16/32/48 e `.ico` transparentes. `apple-touch-icon` (isotipo al 75%) e `icon-192/512` (al 60%, zona segura "maskable") sobre fondo blanco. `theme_color` `#006633`.
-- Generación: `node _trabajo/_tools/build.js` (SVG) y `node _trabajo/_tools/favicon.js` (desde PowerShell). Originales en `_trabajo/{Marca}/_original/`.
-- Tokens compartidos: `_trabajo/tokens/colors.css` + `_trabajo/tokens/colors.json`.
+- Favicon: `node herramientas/favicon.js [slug]` (desde PowerShell) lo genera desde `{slug}-isotipo-color.svg`.
+- Tokens compartidos: `tokens/colors.css` + `tokens/colors.json`.
 
 ## 8. OG (plantilla común)
 
-1200×630, fondo `#0D2A17` con degradado, imagotipo en negativo arriba a la izquierda, titular en blanco con la 2.ª línea en `#3AAA35`, subtítulo, botón con la URL `{producto}.grupocayman.pe`, y la tarjeta de UI del producto a la derecha.
-Existente y válido: Credizs. Rehechos con la plantilla y el logo nuevo (mismo contenido que los originales): CRM (`_trabajo/_tools/og/og-crm.html`), Impulsa (`_trabajo/_tools/og/og-impulsa.html`) y Cotizador con la plantilla y el logo nuevo (`_trabajo/_tools/og/og-cotizador.html`). Creados con la plantilla: Grupo Cayman, Core, B2B (pedido mayorista; URL supuesta `b2b.grupocayman.pe`) MotoTrack (entregas del día; URL supuesta `mototrack.grupocayman.pe`) y Certificados (certificado de montaje; URL supuesta `certificados.grupocayman.pe`) (`_trabajo/_tools/og/*.html`; Core se presenta como el IdP del ecosistema: usuarios, empresas, tiendas, almacenes, roles y permisos; no se listan otras apps).
+1200×630, fondo `#0D2A17` con degradado, imagotipo en negativo arriba a la izquierda, titular en blanco con la 2.ª línea en `#3AAA35`, subtítulo, botón con la URL `{producto}.grupocayman.pe`, y la tarjeta de UI del producto a la derecha. Plantilla: `herramientas/og/og-plantilla.html` (ejemplo de Core).
+Las URL de B2B, MotoTrack y Certificados son supuestas hasta que existan los dominios.
 
 ## 9. Chatbot (WhatsApp)
 
-- Foto de perfil 640×640, que WhatsApp recorta en círculo.
-- Mascota en SVG plano, sin sello Cayman: calco de `_trabajo/Chatbot/_original/mascota-referencia-plana.webp` (`_trabajo/_tools/trace-chatbot.html`), guardado como `Chatbot/chatbot-mascota.svg` con `node _trabajo/_tools/chatbot-svg.js [--reuse]` (necesita el visor). Encuadre igual a la referencia (sin alejar).
-- Archivo: `Chatbot/chatbot-perfil-640.png`, el SVG a 640 px, generado con `node _trabajo/_tools/chatbot.js` (desde PowerShell). Originales en `_trabajo/Chatbot/_original/`.
+- Foto de perfil 640×640, que WhatsApp recorta en círculo: `marcas/chatbot/chatbot-perfil-640.png`.
+- Mascota en SVG plano, sin sello Cayman: `marcas/chatbot/chatbot-mascota.svg`.
 
 ## 10. Tipografía
 

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marca Cayman</title>
+<meta name="description" content="Logos, favicons, colores y tipografía de Grupo Cayman y sus apps.">
+<link rel="icon" href="marcas/grupo-cayman/favicon/favicon.ico" sizes="48x48">
+<link rel="icon" href="marcas/grupo-cayman/favicon/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="marcas/grupo-cayman/favicon/apple-touch-icon.png">
+<meta property="og:title" content="Marca Cayman">
+<meta property="og:image" content="marcas/grupo-cayman/og/og-grupo-cayman.png">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-page="index">
+<header class="top">
+  <div class="wrap">
+    <nav>
+      <a class="home" href="./"><img src="marcas/grupo-cayman/svg/grupo-cayman-imagotipo-negativo.svg" alt="Grupo Cayman"></a>
+      <a href="#marcas">Marcas</a>
+      <a href="#colores">Colores</a>
+      <a href="#tipografia">Tipografía</a>
+      <a href="#reglas">Reglas</a>
+    </nav>
+    <div class="hero">
+      <h1>Marca Cayman<br><span>Grupo y sus apps</span></h1>
+      <p>Logos en todas sus versiones, favicons, imágenes para compartir, colores y tipografía. Todo listo para descargar.</p>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="marcas">
+    <h2>Marcas</h2>
+    <p class="lead">Elige una marca para ver su isotipo, logotipo e imagotipo en color, negativo y monocromo, además de su favicon y su OG.</p>
+    <div class="apps" id="apps"></div>
+  </section>
+
+  <section id="colores">
+    <h2>Colores</h2>
+    <p class="lead">Los mismos para todas las marcas. Están en <a href="tokens/colors.css">colors.css</a> y <a href="tokens/colors.json">colors.json</a>.</p>
+    <div class="swatches" id="swatches"></div>
+    <h3>Prohibidos</h3>
+    <p class="lead">Colores de logos anteriores. Se reemplazan por los tokens de arriba.</p>
+    <div class="banned">
+      <span><i style="background:#00652E"></i>#00652E</span>
+      <span><i style="background:#6FB880"></i>#6FB880</span>
+      <span><i style="background:#A8D5B0"></i>#A8D5B0</span>
+    </div>
+  </section>
+
+  <section id="tipografia">
+    <h2>Tipografía</h2>
+    <p class="lead">Nunito, de <a href="https://fonts.google.com/specimen/Nunito">Google Fonts</a> (licencia OFL), para la UI de todos los sistemas y los textos de los OG. En los logos el texto va siempre convertido a trazos: nunca se escribe con la fuente en vivo.</p>
+    <div class="type">
+      <div class="big">Nunito Aa</div>
+      <div class="weights">
+        <div><small>400 · texto</small><p style="font-weight:400">Experiencias extraordinarias</p></div>
+        <div><small>600 · etiquetas y botones</small><p style="font-weight:600">Experiencias extraordinarias</p></div>
+        <div><small>800 · titulares</small><p style="font-weight:800">Experiencias extraordinarias</p></div>
+      </div>
+      <div class="chars">ABCDEFGHIJKLMNÑOPQRSTUVWXYZ abcdefghijklmnñopqrstuvwxyz áéíóú 0123456789 S/ ¿?¡!</div>
+    </div>
+    <div class="code">
+      <pre id="font-snippet">&lt;link rel="preconnect" href="https://fonts.googleapis.com"&gt;
+&lt;link rel="preconnect" href="https://fonts.gstatic.com" crossorigin&gt;
+&lt;link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&amp;display=swap" rel="stylesheet"&gt;</pre>
+      <button class="btn" data-copy="#font-snippet">Copiar</button>
+    </div>
+  </section>
+
+  <section id="reglas">
+    <h2>Reglas</h2>
+    <p class="lead">Resumen del <a href="https://github.com/MPaucarGC/brand-cayman/blob/main/BRAND-SPEC.md">BRAND-SPEC</a>.</p>
+    <div class="rules">
+      <div class="rule"><h3>Tipos de logo</h3><ul>
+        <li><b>Isotipo:</b> el símbolo con el pictograma del producto.</li>
+        <li><b>Logotipo:</b> solo el texto (PRODUCTO / CAYMAN).</li>
+        <li><b>Imagotipo:</b> isotipo + logotipo en horizontal.</li>
+        <li><b>Favicon:</b> el isotipo para 16–32 px.</li></ul></div>
+      <div class="rule"><h3>Versiones</h3><ul>
+        <li><b>Color:</b> sobre fondo claro.</li>
+        <li><b>Negativo:</b> sobre <code>#0D2A17</code> u otro fondo oscuro.</li>
+        <li><b>Mono blanco / mono negro:</b> una sola tinta (sellos, impresiones, fotos).</li></ul></div>
+      <div class="rule"><h3>Espacio y tamaño</h3><ul>
+        <li>Espacio libre alrededor: la altura de la «C» de CAYMAN.</li>
+        <li>Imagotipo: mínimo 120 px de ancho.</li>
+        <li>Isotipo: mínimo 24 px. Por debajo, el favicon.</li></ul></div>
+      <div class="rule"><h3>Pictogramas</h3><ul>
+        <li>Contornos en línea con el trazo del símbolo (1.9 en 48); los volúmenes pueden ir rellenos.</li>
+        <li>Siempre con halo alrededor del símbolo. Sin colores extra.</li>
+        <li>Deben cubrir la mayor parte del cuadro y leerse a 32 px.</li></ul></div>
+      <div class="rule"><h3>No hacer</h3><ul>
+        <li>Deformar, rotar o cambiar los colores del logo.</li>
+        <li>Escribir el logotipo con una fuente en vivo.</li>
+        <li>Usar la versión color sobre fondos oscuros.</li></ul></div>
+    </div>
+  </section>
+
+  <section id="chatbot">
+    <h2>Chatbot</h2>
+    <p class="lead">No lleva logo: solo la mascota y la foto de perfil de WhatsApp (640×640, que WhatsApp recorta en círculo).</p>
+    <div class="bot">
+      <img class="mascota" src="marcas/chatbot/chatbot-mascota.svg" alt="Mascota del chatbot">
+      <img src="marcas/chatbot/chatbot-perfil-640.png" alt="Foto de perfil del chatbot">
+      <div>
+        <a class="btn" href="marcas/chatbot/chatbot-mascota.svg" download>Mascota SVG</a>
+        <a class="btn" href="marcas/chatbot/chatbot-perfil-640.png" download>Perfil PNG</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">Grupo Cayman · Fuentes y herramientas en <a href="https://github.com/MPaucarGC/brand-cayman">GitHub</a></div></footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

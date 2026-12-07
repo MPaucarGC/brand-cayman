@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marca Cayman</title>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-page="app">
+<header class="top">
+  <div class="wrap">
+    <nav>
+      <a class="home" href="./"><img src="marcas/grupo-cayman/svg/grupo-cayman-imagotipo-negativo.svg" alt="Grupo Cayman"></a>
+      <a href="./#marcas">← Todas las marcas</a>
+      <a href="#logos">Logos</a>
+      <a href="#favicon">Favicon</a>
+      <a href="#og">OG</a>
+      <a href="./#colores">Colores</a>
+      <a href="./#tipografia">Tipografía</a>
+    </nav>
+    <div class="hero">
+      <h1 id="hero-logo"></h1>
+      <p id="desc"></p>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="logos">
+    <h2>Logos</h2>
+    <p class="lead" id="picto"></p>
+    <h3>Isotipo</h3><div class="pieces" id="isotipo"></div>
+    <h3>Imagotipo</h3><div class="pieces wide" id="imagotipo"></div>
+    <h3>Logotipo</h3><div class="pieces wide" id="logotipo"></div>
+  </section>
+
+  <section id="favicon">
+    <h2>Favicon</h2>
+    <p class="lead">Copia toda la carpeta <code>favicon/</code> a la raíz del sitio y agrega estas líneas al <code>&lt;head&gt;</code>. El <code>favicon.svg</code> cambia el pictograma a blanco en pestañas oscuras.</p>
+    <div class="fav" id="fav"></div>
+    <div class="code">
+      <pre id="fav-snippet">&lt;link rel="icon" href="/favicon.ico" sizes="48x48"&gt;
+&lt;link rel="icon" href="/favicon.svg" type="image/svg+xml"&gt;
+&lt;link rel="apple-touch-icon" href="/apple-touch-icon.png"&gt;
+&lt;link rel="manifest" href="/site.webmanifest"&gt;
+&lt;meta name="theme-color" content="#006633"&gt;</pre>
+      <button class="btn" data-copy="#fav-snippet">Copiar</button>
+    </div>
+  </section>
+
+  <section id="og">
+    <h2>Imagen para compartir (OG)</h2>
+    <p class="lead">1200×630. Se muestra cuando se comparte un enlace de la app.</p>
+    <div class="og" id="og-img"></div>
+    <div class="code">
+      <pre id="og-snippet"></pre>
+      <button class="btn" data-copy="#og-snippet">Copiar</button>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">Grupo Cayman · Fuentes y herramientas en <a href="https://github.com/MPaucarGC/brand-cayman">GitHub</a></div></footer>
+<script src="assets/site.js"></script>
+</body>
+</html>
