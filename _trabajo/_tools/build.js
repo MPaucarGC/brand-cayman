@@ -52,6 +52,12 @@ const BRANDS = [
     logotipo:  { file: 'logotipo-credizs-linea.svg', box: [245.113, 395.045, 1177.818, 275.269] },  // imagotipo con una C dibujada en vez del símbolo y sin la flecha
     imagotipo: { file: 'isologo-credizs-final-cayman-c-color.svg', box: [169.831, 162.213, 1310.969, 508.101] },
   } },
+  // *-linea.svg = 3 cajas detrás del símbolo (variante A1); "B2B" en trazo sobre el isologo de CRM (_tools/b2b-src.js).
+  { slug: 'b2b', dir: 'B2b', pieces: {
+    isotipo:   { file: 'isotipo-b2b-linea.svg',   box: [3, 3, 42, 43] },
+    logotipo:  { file: 'logotipo-b2b-linea.svg',  box: [9.043, 2.537, 173.848, 42.965] },
+    imagotipo: { file: 'imagotipo-b2b-linea.svg', box: [-49.05, 1.5, 231.825, 45.7] },
+  } },
 ];
 
 const H = 48;

@@ -11,6 +11,7 @@ const BRANDS = [
   { slug: 'impulsa', dir: 'Impulsa', name: 'Impulsa+ Cayman', short: 'Impulsa+' },
   { slug: 'core', dir: 'Core', name: 'Core Cayman', short: 'Core' },
   { slug: 'credizs', dir: 'Credizs', name: 'Credizs', short: 'Credizs' },
+  { slug: 'b2b', dir: 'B2b', name: 'B2B Cayman', short: 'B2B' },
 ];
 
 // size, fondo (null = transparente), fracción del lado que ocupa el isotipo.
