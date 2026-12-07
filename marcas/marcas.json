@@ -1,0 +1,11 @@
+[
+  { "slug": "grupo-cayman", "nombre": "Grupo Cayman", "manifest": "Grupo Cayman", "corto": "Cayman", "pictograma": "Símbolo Cayman solo", "descripcion": "La marca base: especialistas en vehículos menores, de la importación a la postventa. Todas las demás derivan de ella.", "url": "grupocayman.pe" },
+  { "slug": "cotizador", "nombre": "Cotizador", "manifest": "Cotizador Cayman", "corto": "Cotizador", "pictograma": "Etiqueta colgada de la punta del símbolo", "descripcion": "Cotizaciones claras para los clientes, en tienda o en línea.", "url": "cotizador.grupocayman.pe" },
+  { "slug": "crm", "nombre": "CRM", "manifest": "CRM Cayman", "corto": "CRM", "pictograma": "Agenda de contactos y diálogo", "descripcion": "Contactos, seguimiento y oportunidades de cada cliente.", "url": "crm.grupocayman.pe" },
+  { "slug": "impulsa", "nombre": "Impulsa+", "manifest": "Impulsa+ Cayman", "corto": "Impulsa+", "pictograma": "Gráfica de barras con flecha", "descripcion": "Bonos, comisiones y metas en tiempo real. Conserva el «+» como excepción.", "url": "impulsa.grupocayman.pe" },
+  { "slug": "core", "nombre": "Core", "manifest": "Core Cayman", "corto": "Core", "pictograma": "Globo", "descripcion": "Identidad del ecosistema: usuarios, empresas, tiendas, almacenes, roles y permisos.", "url": "core.grupocayman.pe" },
+  { "slug": "credizs", "nombre": "Credizs", "manifest": "Credizs", "corto": "Credizs", "pictograma": "La «C» Cayman con escudo y candado", "descripcion": "Excepción: conserva su wordmark propio.", "url": "credizs.grupocayman.pe" },
+  { "slug": "b2b", "nombre": "B2B", "manifest": "B2B Cayman", "corto": "B2B", "pictograma": "Pirámide de cajas detrás del símbolo", "descripcion": "Venta mayorista a cadenas y concesionarios.", "url": "b2b.grupocayman.pe" },
+  { "slug": "mototrack", "nombre": "MotoTrack", "manifest": "MotoTrack Cayman", "corto": "MotoTrack", "pictograma": "Furgón de reparto", "descripcion": "Entregas que genera B2B: por chofer, recojo en almacén o servicio técnico.", "url": "mototrack.grupocayman.pe" },
+  { "slug": "certificados", "nombre": "Certificados", "manifest": "Certificados Cayman", "corto": "Certificados", "pictograma": "Carpeta con check", "descripcion": "Certificados de montaje y ensamblaje de todas las unidades.", "url": "certificados.grupocayman.pe" }
+]
