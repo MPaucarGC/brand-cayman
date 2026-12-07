@@ -5,7 +5,7 @@
   body { margin: 0; padding: 32px 40px 64px; font: 13px/1.45 system-ui; background: #f4f4f2; color: #1b1b1b; }
   h1 { font-size: 22px; margin: 0 0 4px; }
   .sub { margin: 0; color: #555; }
-  .icons { display: flex; gap: 22px; margin: 22px 0 8px; padding: 22px 26px; border-radius: 14px; background: #fff; border: 1px solid #ddd; width: max-content; }
+  .icons { display: flex; gap: 22px; margin: 22px 0 8px; padding: 22px 26px; border-radius: 14px; background: #fff; border: 1px solid #ddd; width: max-content; max-width: 100%; box-sizing: border-box; flex-wrap: wrap; }
   .icons figure { margin: 0; text-align: center; font-size: 12px; color: #444; }
   .icons img { width: 84px; height: 84px; display: block; margin: 0 auto 6px; }
   .icons .round { border-radius: 50%; }
@@ -43,6 +43,8 @@
     { s: 'core', d: 'Core', n: 'Core', has: ['isotipo', 'imagotipo', 'logotipo', 'favicon', 'og'] },
     { s: 'credizs', d: 'Credizs', n: 'Credizs', has: ['isotipo', 'imagotipo', 'logotipo', 'favicon', 'og'] },
     { s: 'b2b', d: 'B2b', n: 'B2B', has: ['isotipo', 'imagotipo', 'logotipo', 'favicon', 'og'] },
+    { s: 'mototrack', d: 'Mototrack', n: 'MotoTrack', has: ['isotipo', 'imagotipo', 'logotipo', 'favicon', 'og'] },
+    { s: 'certificados', d: 'Certificados', n: 'Certificados', has: ['isotipo', 'imagotipo', 'logotipo', 'favicon', 'og'] },
     { s: 'chatbot', d: 'Chatbot', n: 'Chatbot', has: ['perfil'] },
   ];
   const dir = b => '/' + encodeURIComponent(b.d);

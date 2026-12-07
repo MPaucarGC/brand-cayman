@@ -58,6 +58,18 @@ const BRANDS = [
     logotipo:  { file: 'logotipo-b2b-linea.svg',  box: [9.043, 2.537, 173.848, 42.965] },
     imagotipo: { file: 'imagotipo-b2b-linea.svg', box: [-49.05, 1.5, 231.825, 45.7] },
   } },
+  // *-linea.svg = furgón (M1 de ideas-mototrack.html); "MOTOTRACK" sobre el isologo de Cotizador (_tools/mototrack-src.js).
+  { slug: 'mototrack', dir: 'Mototrack', pieces: {
+    isotipo:   { file: 'isotipo-mototrack-linea.svg',   box: [1.55, 9.125, 45.45, 36.375] },
+    logotipo:  { file: 'logotipo-mototrack-linea.svg',  box: [9.1, 2.525, 173.8, 42.95] },
+    imagotipo: { file: 'imagotipo-mototrack-linea.svg', box: [0.45, 2.5, 196.35, 37.025] },
+  } },
+  // *-linea.svg = carpeta + hoja en línea (C5 de ideas-certificados.html); "CERTIFICADOS" sobre el isologo de Cotizador (_tools/certificados-src.js).
+  { slug: 'certificados', dir: 'Certificados', pieces: {
+    isotipo:   { file: 'isotipo-certificados-linea.svg',   box: [6.225, 9.125, 40.775, 37.375] },
+    logotipo:  { file: 'logotipo-certificados-linea.svg',  box: [9.1, 2.525, 173.8, 42.95] },
+    imagotipo: { file: 'imagotipo-certificados-linea.svg', box: [0.45, 2.5, 196.35, 37.025] },
+  } },
 ];
 
 const H = 48;

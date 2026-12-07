@@ -12,6 +12,8 @@ const BRANDS = [
   { slug: 'core', dir: 'Core', name: 'Core Cayman', short: 'Core' },
   { slug: 'credizs', dir: 'Credizs', name: 'Credizs', short: 'Credizs' },
   { slug: 'b2b', dir: 'B2b', name: 'B2B Cayman', short: 'B2B' },
+  { slug: 'mototrack', dir: 'Mototrack', name: 'MotoTrack Cayman', short: 'MotoTrack' },
+  { slug: 'certificados', dir: 'Certificados', name: 'Certificados Cayman', short: 'Certificados' },
 ];
 
 // size, fondo (null = transparente), fracción del lado que ocupa el isotipo.

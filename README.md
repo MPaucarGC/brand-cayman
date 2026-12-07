@@ -6,7 +6,7 @@ Las reglas de la marca (colores, grosor de trazo, lienzo, versiones, tamaños m�
 
 ## Qué archivo usar
 
-Cada app tiene su carpeta: `Grupo Cayman/`, `Cotizador/`, `Crm/`, `Impulsa/`, `Core/`, `Credizs/`, `B2b/` y `Chatbot/`.
+Cada app tiene su carpeta: `Grupo Cayman/`, `Cotizador/`, `Crm/`, `Impulsa/`, `Core/`, `Credizs/`, `B2b/`, `Mototrack/`, `Certificados/` y `Chatbot/`.
 
 | Necesito… | Archivo |
 |---|---|
